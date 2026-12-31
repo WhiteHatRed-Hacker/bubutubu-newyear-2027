@@ -416,6 +416,58 @@
       color: var(--muted);
     }
 
+    /* Local City Animated Map Tabs */
+    .city-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 12px;
+    }
+    .city-tab {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .city-tab.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(182, 109, 255, 0.35), rgba(255, 110, 168, 0.35));
+      border-color: rgba(255, 215, 122, 0.55);
+      box-shadow: 0 0 18px rgba(182, 109, 255, 0.25);
+    }
+    .local-map-panel { display: none; }
+    .local-map-panel.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .local-stops {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      text-align: left;
+    }
+    .stop-chip {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 11.5px;
+      color: #e8e0f5;
+    }
+    .stop-chip strong {
+      display: block;
+      color: var(--gold);
+      font-size: 12px;
+      margin-bottom: 1px;
+    }
+
     /* Timeline */
     .timeline {
       position: relative;
@@ -796,6 +848,101 @@
           </div>
         </div>
       </div>
+
+      <!-- Delhi/Noida & BLR Local Animated Maps -->
+      <div class="city-tabs" role="tablist">
+        <button class="city-tab active" data-city="delhi" onclick="switchCity('delhi')">📍 Delhi / Noida Local</button>
+        <button class="city-tab" data-city="blr" onclick="switchCity('blr')">🛵 Bangalore Local</button>
+      </div>
+
+      <div class="route-card local-map-panel active" id="panel-delhi">
+        <svg class="route-svg" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated Delhi and Noida local route map">
+          <defs>
+            <linearGradient id="ncrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#b66dff" />
+              <stop offset="50%" stop-color="#48e59b" />
+              <stop offset="100%" stop-color="#ffd77a" />
+            </linearGradient>
+          </defs>
+          <!-- Subtle grid lines -->
+          <path d="M20 45 H440 M20 95 H440 M20 145 H440 M100 15 V175 M230 15 V175 M360 15 V175" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <!-- Animated Local Route -->
+          <path id="ncrRoute" d="M 75 130 C 145 45, 220 45, 240 96 S 330 145, 385 68" fill="none" stroke="url(#ncrGrad)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round">
+            <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.5s" repeatCount="indefinite" />
+          </path>
+          <g>
+            <text font-size="16" text-anchor="middle" dominant-baseline="central">🚗</text>
+            <animateMotion dur="5.2s" repeatCount="indefinite">
+              <mpath href="#ncrRoute" />
+            </animateMotion>
+          </g>
+          <!-- Pin 1: Delhi NCR -->
+          <circle cx="75" cy="130" r="11" fill="rgba(182,109,255,0.22)" />
+          <circle cx="75" cy="130" r="5.5" fill="#b66dff" stroke="#fff" stroke-width="1.8" />
+          <text x="75" y="156" fill="#ffd77a" font-size="11.5" font-weight="700" text-anchor="middle">Delhi NCR</text>
+          <text x="75" y="170" fill="#c8bdd9" font-size="9.5" text-anchor="middle">Mera Dil Wahin</text>
+          <!-- Pin 2: Noida (Aug 22) -->
+          <circle cx="240" cy="96" r="11" fill="rgba(72,229,155,0.22)" />
+          <circle cx="240" cy="96" r="5.5" fill="#48e59b" stroke="#fff" stroke-width="1.8" />
+          <text x="240" y="122" fill="#ffd77a" font-size="11.5" font-weight="700" text-anchor="middle">Jaipuria Noida</text>
+          <text x="240" y="136" fill="#c8bdd9" font-size="9.5" text-anchor="middle">Sector 62 · Dec 19 ✨</text>
+          <!-- Pin 3: Shipra Mall -->
+          <circle cx="385" cy="68" r="11" fill="rgba(255,215,122,0.25)" />
+          <circle cx="385" cy="68" r="5.5" fill="#ffd77a" stroke="#fff" stroke-width="1.8" />
+          <text x="385" y="45" fill="#ffd77a" font-size="11.5" font-weight="700" text-anchor="middle">Shipra Mall</text>
+          <text x="385" y="92" fill="#c8bdd9" font-size="9.5" text-anchor="middle">Ghaziabad · Dec 23</text>
+        </svg>
+        <div class="local-stops">
+          <div class="stop-chip"><strong>Jaipuria Institute, Noida</strong>19 Dec — Fairy-light night &amp; twirl ✨</div>
+          <div class="stop-chip"><strong>Shipra Mall, Ghaziabad</strong>23 Dec — NCR outing vibes 🛍️</div>
+          <div class="stop-chip"><strong>Noida Sector 62</strong>22 Aug — Snap Map memory 📍</div>
+          <div class="stop-chip"><strong>Next NCR Trip</strong>Jaldi milte hain Delhi/Noida mein!</div>
+        </div>
+      </div>
+
+      <div class="route-card local-map-panel" id="panel-blr">
+        <svg class="route-svg" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated Bangalore local route map">
+          <defs>
+            <linearGradient id="blrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5ea8ff" />
+              <stop offset="50%" stop-color="#ff6ea8" />
+              <stop offset="100%" stop-color="#ffd77a" />
+            </linearGradient>
+          </defs>
+          <path d="M20 45 H440 M20 95 H440 M20 145 H440 M100 15 V175 M230 15 V175 M360 15 V175" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <!-- BLR Airport -> HSR -> Bellandur -> BTM -->
+          <path id="blrRoute" d="M 85 52 C 165 65, 195 112, 238 112 S 332 76, 382 126" fill="none" stroke="url(#blrGrad)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round">
+            <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.4s" repeatCount="indefinite" />
+          </path>
+          <g>
+            <text font-size="16" text-anchor="middle" dominant-baseline="central">🛵</text>
+            <animateMotion dur="4.8s" repeatCount="indefinite">
+              <mpath href="#blrRoute" />
+            </animateMotion>
+          </g>
+          <!-- KIA Airport -->
+          <circle cx="85" cy="52" r="11" fill="rgba(94,168,255,0.25)" />
+          <circle cx="85" cy="52" r="5.5" fill="#5ea8ff" stroke="#fff" stroke-width="1.8" />
+          <text x="85" y="31" fill="#ffd77a" font-size="11.5" font-weight="700" text-anchor="middle">BLR Airport (KIA)</text>
+          <text x="85" y="76" fill="#c8bdd9" font-size="9.5" text-anchor="middle">Pickup Point ✈️</text>
+          <!-- HSR Layout -->
+          <circle cx="238" cy="112" r="12" fill="rgba(255,110,168,0.26)" />
+          <circle cx="238" cy="112" r="6" fill="#ff6ea8" stroke="#fff" stroke-width="1.8" />
+          <text x="238" y="138" fill="#ffd77a" font-size="11.5" font-weight="700" text-anchor="middle">HSR Layout</text>
+          <text x="238" y="152" fill="#c8bdd9" font-size="9.5" text-anchor="middle">Home Base · 190 visits</text>
+          <!-- Bellandur / BTM -->
+          <circle cx="382" cy="126" r="11" fill="rgba(255,215,122,0.24)" />
+          <circle cx="382" cy="126" r="5.5" fill="#ffd77a" stroke="#fff" stroke-width="1.8" />
+          <text x="382" y="151" fill="#ffd77a" font-size="11.5" font-weight="700" text-anchor="middle">Bellandur &amp; BTM</text>
+          <text x="382" y="165" fill="#c8bdd9" font-size="9.5" text-anchor="middle">BLR Evening Rides 🌙</text>
+        </svg>
+        <div class="local-stops">
+          <div class="stop-chip"><strong>BLR Airport (KIA)</strong>11–12 Nov &amp; Aaj 31 Dec pickup! ✈️</div>
+          <div class="stop-chip"><strong>HSR Layout</strong>190 visits — Mera base, ab tera bhi</div>
+          <div class="stop-chip"><strong>BTM / JP Nagar</strong>7 local visits around town</div>
+          <div class="stop-chip"><strong>Bellandur / Sarjapur</strong>5 rides — ab saath ghoomna hai!</div>
+        </div>
+      </div>
     </section>
 
     <!-- Our Timeline -->
@@ -819,9 +966,19 @@
           <div class="tl-text">Sky-blue kurta wali smile se leke MacBook video call pe screen ke through chips khilane tak — long distance mein bhi tu sabse cute hai!</div>
         </div>
         <div class="tl-item">
+          <div class="tl-date">27 Nov 2026 · 11:17 PM</div>
+          <div class="tl-title">Late-Night Dress Shopping Video Call 🛍️</div>
+          <div class="tl-text">Raat ko 11:17 PM pe video call pe dono ne milke woh maroon-black velvet dress dekhi — aur phir Dec 19 ko tu usi dress mein literally magic ban gayi!</div>
+        </div>
+        <div class="tl-item">
           <div class="tl-date">19 Dec 2026</div>
           <div class="tl-title">Fairy-Light Night at Jaipuria, Noida</div>
           <div class="tl-text">Black velvet dress, hanging lanterns, aur wo dreamy twirl — sach bolun toh poora campus sirf teri wajah se chamak raha tha ✨</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">24 Dec 2026 · Christmas Eve</div>
+          <div class="tl-title">Hamari Favourite Evening Video Call ❤️</div>
+          <div class="tl-text">8:23 PM pe phir se wohi routine — thakan kitni bhi ho, tere ek “hii” ke bina din complete hi nahi hota.</div>
         </div>
         <div class="tl-item highlight">
           <div class="tl-date">31 Dec 2026 · Tonight! 🎆</div>
@@ -886,8 +1043,28 @@
             <img src="assets/nov13-snack-call.jpg" alt="Cute video call moment with Anushka sharing snacks" loading="lazy" />
           </div>
           <figcaption class="memory-meta">
-            <div class="memory-date">13 Nov 2026 · Video Call</div>
+            <div class="memory-date">13 Nov 2026 · Together</div>
             <div class="memory-cap">Virtual chips sharing date 😜❤️</div>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card" onclick="openLightbox('assets/nov27-dress-call.jpg', '27 Nov 2026 · 11:17 PM — Video call dress shopping! Isi maroon-black velvet dress ne 19 Dec ko dil chura liya 🥹✨')">
+          <div class="memory-img-wrap">
+            <img src="assets/nov27-dress-call.jpg" alt="Late-night video call picking the black velvet dress together" loading="lazy" />
+          </div>
+          <figcaption class="memory-meta">
+            <div class="memory-date">27 Nov 2026 · Together</div>
+            <div class="memory-cap">Late-night dress shopping call 🛍️</div>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card" onclick="openLightbox('assets/dec24-eve-call.jpg', '24 Dec 2026 · 8:23 PM — Christmas Eve video call routine with my BubuTubu ❤️')">
+          <div class="memory-img-wrap">
+            <img src="assets/dec24-eve-call.jpg" alt="Christmas Eve WhatsApp video call together" loading="lazy" />
+          </div>
+          <figcaption class="memory-meta">
+            <div class="memory-date">24 Dec 2026 · Together</div>
+            <div class="memory-cap">Christmas Eve video call 💖</div>
           </figcaption>
         </figure>
       </div>
@@ -1150,6 +1327,16 @@
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // Local City Map Tabs
+    function switchCity(city) {
+      document.querySelectorAll('.city-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.city === city);
+      });
+      document.querySelectorAll('.local-map-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `panel-${city}`);
+      });
+    }
 
     // Lightbox
     function openLightbox(src, caption) {

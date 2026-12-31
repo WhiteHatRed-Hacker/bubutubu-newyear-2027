@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year 2027, BubuTubu ✨❤️</title>
+  <meta name="description" content="Ek chhota sa animated New Year 2027 surprise — sirf meri BubuTubu (Anushka) ke liye ❤️" />
+  <meta property="og:title" content="Happy New Year 2027, BubuTubu ✨❤️" />
+  <meta property="og:description" content="Tap to open your New Year 2027 surprise, Anushka! 🎆" />
+  <meta name="theme-color" content="#0b0714" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #07050f;
+      --bg-velvet: #120921;
+      --bg-night: #08121f;
+      --gold: #ffd77a;
+      --gold-soft: rgba(255, 215, 122, 0.25);
+      --pink: #ff6ea8;
+      --violet: #b66dff;
+      --blue: #5ea8ff;
+      --emerald: #48e59b;
+      --text: #f9f4ff;
+      --muted: #c8bdd9;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 80% 50% at 18% 10%, rgba(182, 109, 255, 0.22), transparent 60%),
+        radial-gradient(ellipse 70% 45% at 85% 22%, rgba(72, 229, 155, 0.14), transparent 58%),
+        radial-gradient(ellipse 80% 55% at 50% 85%, rgba(94, 168, 255, 0.18), transparent 60%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-velvet) 48%, var(--bg-night) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Fullscreen fireworks & bokeh canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Ambient floating fairy lights */
+    .fairy-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .fairy-dot {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle var(--dur) ease-in-out infinite var(--delay);
+      filter: blur(0.4px);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.08; transform: translateY(0) scale(0.75); }
+      50% { opacity: 0.9; transform: translateY(-10px) scale(1.25); }
+    }
+
+    /* Intro Envelope Overlay */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(182, 109, 255, 0.28), transparent 50%),
+        radial-gradient(circle at 75% 70%, rgba(255, 110, 168, 0.22), transparent 50%),
+        #07040e;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #intro.hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    .envelope-btn {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 215, 122, 0.55);
+      background: radial-gradient(circle at 35% 30%, rgba(255, 215, 122, 0.25), rgba(182, 109, 255, 0.2) 60%, rgba(10, 6, 20, 0.85));
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      cursor: pointer;
+      box-shadow: 0 0 40px rgba(255, 110, 168, 0.35), 0 0 80px rgba(182, 109, 255, 0.22);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+      margin-bottom: 28px;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 32px rgba(255, 110, 168, 0.35), 0 0 60px rgba(182, 109, 255, 0.2); }
+      50% { transform: scale(1.08); box-shadow: 0 0 54px rgba(255, 215, 122, 0.55), 0 0 95px rgba(182, 109, 255, 0.38); }
+    }
+    .intro-kicker {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .intro-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.4rem, 10vw, 3.6rem);
+      line-height: 1.1;
+      background: linear-gradient(90deg, #fff5d6, #ffd77a, #ff8ac0, #c89bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .intro-sub {
+      color: var(--muted);
+      max-width: 300px;
+      font-size: 15px;
+      margin-bottom: 26px;
+    }
+    .open-pill {
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 215, 122, 0.55);
+      background: linear-gradient(135deg, rgba(255, 110, 168, 0.32), rgba(182, 109, 255, 0.32));
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .open-pill:hover, .open-pill:active {
+      transform: scale(1.04);
+      box-shadow: 0 0 28px rgba(255, 215, 122, 0.45);
+    }
+
+    /* Main Content */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+
+    /* Top fairy-light string decoration */
+    .fairy-wire {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 4px 6px 18px;
+      pointer-events: none;
+    }
+    .bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      animation: bulbBlink 2.2s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: var(--gold); box-shadow: 0 0 12px var(--gold); margin-top: 0; }
+    .bulb:nth-child(4n+2) { background: var(--emerald); box-shadow: 0 0 12px var(--emerald); margin-top: 8px; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: var(--violet); box-shadow: 0 0 12px var(--violet); margin-top: 12px; animation-delay: 0.8s; }
+    .bulb:nth-child(4n)   { background: var(--blue); box-shadow: 0 0 12px var(--blue); margin-top: 6px; animation-delay: 1.2s; }
+    @keyframes bulbBlink {
+      0% { opacity: 0.45; transform: scale(0.88); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Glass Card Base */
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 28px 20px 30px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(255, 215, 122, 0.35);
+      background: rgba(255, 215, 122, 0.08);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.15rem, 8.5vw, 3.2rem);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .gradient-text {
+      background: linear-gradient(100deg, #fff5d6 0%, #ffd77a 28%, #ff79b0 62%, #c18cff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.9rem, 7vw, 2.5rem);
+      color: #ff9bc4;
+      margin-top: 2px;
+      margin-bottom: 18px;
+      text-shadow: 0 0 22px rgba(255, 110, 168, 0.45);
+    }
+
+    /* Portrait Frame */
+    .portrait-wrap {
+      position: relative;
+      width: min(300px, 84vw);
+      margin: 0 auto 22px;
+      padding: 7px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255, 215, 122, 0.7), rgba(182, 109, 255, 0.55), rgba(72, 229, 155, 0.5), rgba(94, 168, 255, 0.65));
+      box-shadow:
+        0 0 38px rgba(182, 109, 255, 0.3),
+        0 0 65px rgba(94, 168, 255, 0.16),
+        0 24px 48px rgba(0, 0, 0, 0.5);
+      animation: floatSoft 5.5s ease-in-out infinite;
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .portrait-inner {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0b0714;
+      position: relative;
+      aspect-ratio: 3 / 4;
+    }
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+    .portrait-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(to top, rgba(7, 4, 14, 0.88), transparent);
+      font-size: 13px;
+      color: #fff2d1;
+      font-style: italic;
+    }
+
+    /* Countdown */
+    .countdown-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      max-width: 380px;
+      margin: 0 auto 18px;
+    }
+    .cd-box {
+      padding: 12px 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 122, 0.22);
+    }
+    .cd-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-unit {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .celebrate-banner {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 215, 122, 0.2), rgba(255, 110, 168, 0.24));
+      border: 1px solid rgba(255, 215, 122, 0.45);
+      color: #fff6dc;
+      font-weight: 600;
+      margin: 0 auto 16px;
+      max-width: 400px;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff5d9e, #a55cff);
+      border-color: rgba(255, 215, 122, 0.45);
+      box-shadow: 0 8px 24px rgba(255, 93, 158, 0.35);
+    }
+    .btn:active { transform: scale(0.96); }
+
+    /* Sections */
+    .section {
+      padding: 26px 20px;
+      margin-bottom: 22px;
+    }
+    .sec-kicker {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 6vw, 1.95rem);
+      text-align: center;
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    /* Animated Route Map (Noida <-> BLR) */
+    .route-card {
+      padding: 16px 14px 12px;
+      border-radius: 20px;
+      background: rgba(6, 10, 22, 0.55);
+      border: 1px solid rgba(94, 168, 255, 0.24);
+      text-align: center;
+    }
+    .route-svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .route-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat {
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 15px;
+    }
+    .stat span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--violet), var(--pink), var(--gold), var(--emerald));
+      opacity: 0.7;
+      border-radius: 2px;
+    }
+    .tl-item {
+      position: relative;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -23px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold);
+      border: 2px solid #0e081a;
+    }
+    .tl-item.highlight {
+      border-color: rgba(255, 215, 122, 0.45);
+      background: linear-gradient(135deg, rgba(255, 215, 122, 0.1), rgba(255, 110, 168, 0.12));
+    }
+    .tl-date {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .tl-title {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+    .tl-text {
+      font-size: 14px;
+      color: #e4dcf0;
+    }
+
+    /* Love Letter */
+    .letter-box {
+      padding: 22px 18px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(255, 215, 122, 0.07), rgba(182, 109, 255, 0.09));
+      border: 1px solid rgba(255, 215, 122, 0.26);
+      font-size: 15px;
+      line-height: 1.78;
+      color: #f6effc;
+      position: relative;
+    }
+    .letter-box p + p { margin-top: 14px; }
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.9rem;
+      color: var(--gold);
+      text-align: right;
+      margin-top: 18px;
+    }
+
+    /* Flip / Tap Reason Cards */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    /* Polaroid Memory Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .memory-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 122, 0.18);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .memory-card:hover, .memory-card:active {
+      transform: translateY(-4px) scale(1.015);
+      border-color: rgba(255, 215, 122, 0.55);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+    }
+    .memory-card.wide {
+      grid-column: span 2;
+    }
+    .memory-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #0d0818;
+    }
+    .memory-card.wide .memory-img-wrap {
+      aspect-ratio: 4 / 3;
+    }
+    .memory-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .memory-card:hover .memory-img-wrap img {
+      transform: scale(1.05);
+    }
+    .memory-meta {
+      padding: 10px 12px 12px;
+    }
+    .memory-date {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .memory-cap {
+      font-size: 12.5px;
+      color: #f0e8fb;
+      line-height: 1.4;
+    }
+
+    /* Fullscreen Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(5, 3, 12, 0.94);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 94vw;
+      max-height: 74vh;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 215, 122, 0.4);
+      box-shadow: 0 0 50px rgba(182, 109, 255, 0.25);
+    }
+    #lightboxCap {
+      margin-top: 14px;
+      max-width: 420px;
+      font-size: 14px;
+      color: #fff2d1;
+    }
+    #lightboxClose {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .reason-card {
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .reason-card.flipped {
+      background: linear-gradient(145deg, rgba(255, 110, 168, 0.22), rgba(182, 109, 255, 0.22));
+      border-color: rgba(255, 215, 122, 0.5);
+      transform: scale(1.02);
+    }
+    .reason-emoji { font-size: 24px; }
+    .reason-front { font-size: 12.5px; color: var(--gold); font-weight: 600; }
+    .reason-back { display: none; font-size: 13px; color: #fff; line-height: 1.45; }
+    .reason-card.flipped .reason-front,
+    .reason-card.flipped .reason-emoji { display: none; }
+    .reason-card.flipped .reason-back { display: block; }
+
+    /* Final Note / WhatsApp Hug */
+    .finale {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .finale-heart {
+      font-size: 46px;
+      display: inline-block;
+      animation: beat 1.2s ease-in-out infinite;
+      margin-bottom: 10px;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.22); }
+      30% { transform: scale(1.05); }
+      45% { transform: scale(1.18); }
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(20, 12, 34, 0.94);
+      border: 1px solid rgba(255, 215, 122, 0.5);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="fairy-layer" id="fairyLayer"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Opening Envelope Curtain -->
+  <div id="intro">
+    <button class="envelope-btn" id="openBtn" aria-label="Open Surprise">💌</button>
+    <div class="intro-kicker">31 December 2026 · Special Delivery</div>
+    <div class="intro-title">For My BubuTubu</div>
+    <p class="intro-sub">Anushka, 2027 mein entry se pehle ek chhota sa pyaara surprise ready hai… tap karke kholo ✨</p>
+    <button class="open-pill" id="openPill">Open Surprise 🎆</button>
+  </div>
+
+  <main>
+    <!-- Fairy lights garland -->
+    <div class="fairy-wire" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero glass reveal visible">
+      <div class="badge">✨ New Year Edition · 2027</div>
+      <h1>Happy New Year <span class="gradient-text">2027</span></h1>
+      <div class="hero-script">Meri BubuTubu, Anushka ❤️</div>
+
+      <div class="portrait-wrap">
+        <div class="portrait-inner">
+          <img src="assets/anushka-hero.jpg" alt="Anushka under glowing fairy lights" />
+          <div class="portrait-caption">“Insaan ho ya fairy lights — sabse zyada chamakti toh tu hi hai” ✨</div>
+        </div>
+      </div>
+
+      <div class="countdown-label" id="cdLabel">Countdown to our 2027 together</div>
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-unit">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-unit">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-unit">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-unit">Secs</div></div>
+      </div>
+      <div class="celebrate-banner" id="celebrateBanner">
+        🎆 It’s 2027, BubuTubu! Happy New Year mere jaan! 🥂❤️
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="boomBtn">🎆 Fireworks Chalao!</button>
+        <button class="btn" id="heartRainBtn">💖 Hearts Bhejo</button>
+      </div>
+    </section>
+
+    <!-- Animated Noida <-> BLR Flight Map -->
+    <section class="section glass reveal">
+      <div class="sec-kicker">Distance vs. Dil</div>
+      <h2 class="sec-title">Noida ✈️ Bangalore</h2>
+      <div class="route-card">
+        <svg class="route-svg" viewBox="0 0 460 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated flight route between Noida and Bangalore">
+          <defs>
+            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#b66dff" />
+              <stop offset="50%" stop-color="#ff6ea8" />
+              <stop offset="100%" stop-color="#ffd77a" />
+            </linearGradient>
+          </defs>
+          <!-- Glowing Arc -->
+          <path id="flightPath" d="M 78 118 Q 230 8 382 118" fill="none" stroke="url(#arcGrad)" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round">
+            <animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.6s" repeatCount="indefinite" />
+          </path>
+          <!-- Moving glowing heart/plane -->
+          <g>
+            <text font-size="22" text-anchor="middle" dominant-baseline="central">❤️</text>
+            <animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#flightPath" />
+            </animateMotion>
+          </g>
+          <!-- Noida Pin -->
+          <circle cx="78" cy="118" r="14" fill="rgba(182,109,255,0.22)" />
+          <circle cx="78" cy="118" r="7" fill="#b66dff" stroke="#fff" stroke-width="2" />
+          <text x="78" y="148" fill="#ffd77a" font-size="13" font-weight="700" text-anchor="middle">Noida</text>
+          <text x="78" y="164" fill="#c8bdd9" font-size="10.5" text-anchor="middle">Jaipuria Institute</text>
+          <!-- Bangalore Pin -->
+          <circle cx="382" cy="118" r="14" fill="rgba(255,215,122,0.22)" />
+          <circle cx="382" cy="118" r="7" fill="#ffd77a" stroke="#fff" stroke-width="2" />
+          <text x="382" y="148" fill="#ffd77a" font-size="13" font-weight="700" text-anchor="middle">Bangalore</text>
+          <text x="382" y="164" fill="#c8bdd9" font-size="10.5" text-anchor="middle">Mera Dil, Mera Ghar</text>
+          <!-- Distance Pill -->
+          <rect x="172" y="88" width="116" height="26" rx="13" fill="rgba(255,255,255,0.08)" stroke="rgba(255,215,122,0.35)" />
+          <text x="230" y="105" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">~1,740 km → 0 km</text>
+        </svg>
+
+        <div class="route-stats">
+          <div class="stat">
+            <strong>158+</strong>
+            <span>Photos Together</span>
+          </div>
+          <div class="stat">
+            <strong>~1,740 km</strong>
+            <span>Noida ↔ BLR</span>
+          </div>
+          <div class="stat">
+            <strong>31 Dec</strong>
+            <span>Together Again!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Timeline -->
+    <section class="section glass reveal">
+      <div class="sec-kicker">Hamari Chhoti Si Kahani</div>
+      <h2 class="sec-title">Milestones Along The Way</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">Aug 2026 · Noida Chapter</div>
+          <div class="tl-title">Jaipuria Institute &amp; Mera Baar-Baar Aana</div>
+          <div class="tl-text">Teri busy management-student wali life, assignments, presentations — aur Google Photos mein humari 158+ memories! Jab bhi mauka mila, mera dil Noida hi bhaaga.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">October 2026</div>
+          <div class="tl-title">Jab BubuTubu Bangalore Aayi! ✨</div>
+          <div class="tl-text">Bangalore ka weather pehle se accha tha, par jab tu yahan aayi toh har road, har cafe aur har shaam double magical lagne lagi.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">10 – 13 Nov 2026</div>
+          <div class="tl-title">Jhumkas, Kurta &amp; Video-Call Snack Date 😜</div>
+          <div class="tl-text">Sky-blue kurta wali smile se leke MacBook video call pe screen ke through chips khilane tak — long distance mein bhi tu sabse cute hai!</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">19 Dec 2026</div>
+          <div class="tl-title">Fairy-Light Night at Jaipuria, Noida</div>
+          <div class="tl-text">Black velvet dress, hanging lanterns, aur wo dreamy twirl — sach bolun toh poora campus sirf teri wajah se chamak raha tha ✨</div>
+        </div>
+        <div class="tl-item highlight">
+          <div class="tl-date">31 Dec 2026 · Tonight! 🎆</div>
+          <div class="tl-title">Phir Se Bangalore, Mere Saath 2027!</div>
+          <div class="tl-text">Naye saal ki isse better shuruaat ho hi nahi sakti — aaj meri Anushka phir se aa rahi hai mere paas! Countdown ke saath tu bilkul saamne ❤️</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2027 &amp; Forever</div>
+          <div class="tl-title">Zero Goodbyes, Infinite Memories</div>
+          <div class="tl-text">Aur zyada trips, aur zyada photos, aur thode kam airport goodbyes. Ready rehna BubuTubu — 2027 hamara best year hone wala hai!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memory Gallery -->
+    <section class="section glass reveal">
+      <div class="sec-kicker">Google Photos Highlights · 2026</div>
+      <h2 class="sec-title">Hamari Favourite Yaadein 📸</h2>
+      <div class="gallery-grid">
+        <figure class="memory-card wide" onclick="openLightbox('assets/dec19-jaipuria-twirl.jpg', '19 Dec 2026 · Jaipuria Noida — Fairy lights ke neeche teri ye dreamy twirl ✨')">
+          <div class="memory-img-wrap">
+            <img src="assets/dec19-jaipuria-twirl.jpg" alt="Anushka twirling under fairy lights at Jaipuria Noida" loading="lazy" />
+          </div>
+          <figcaption class="memory-meta">
+            <div class="memory-date">19 Dec 2026 · Jaipuria Noida</div>
+            <div class="memory-cap">Fairy lights aur buntings ke beech mein poori main-character energy ✨</div>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card" onclick="openLightbox('assets/dec19-jaipuria-lawn.jpg', '19 Dec 2026 · Jaipuria Campus — Meri future top manager shining bright!')">
+          <div class="memory-img-wrap">
+            <img src="assets/dec19-jaipuria-lawn.jpg" alt="Anushka at Jaipuria Institute of Management Noida" loading="lazy" />
+          </div>
+          <figcaption class="memory-meta">
+            <div class="memory-date">19 Dec 2026</div>
+            <div class="memory-cap">Jaipuria campus ki sabse pyaari vibe 💫</div>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card" onclick="openLightbox('assets/nov11-kurta-smile.jpg', '11 Nov 2026 · Blue chikankari kurta, jhumkas aur wo million-dollar smile 💖')">
+          <div class="memory-img-wrap">
+            <img src="assets/nov11-kurta-smile.jpg" alt="Anushka smiling in blue chikankari kurta" loading="lazy" />
+          </div>
+          <figcaption class="memory-meta">
+            <div class="memory-date">11 Nov 2026</div>
+            <div class="memory-cap">Kurta, jhumkas &amp; that smile 💙</div>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card" onclick="openLightbox('assets/nov10-mirror.jpg', '10 Nov 2026 · Mirror selfie queen, effortlessly gorgeous!')">
+          <div class="memory-img-wrap">
+            <img src="assets/nov10-mirror.jpg" alt="Anushka mirror selfie" loading="lazy" />
+          </div>
+          <figcaption class="memory-meta">
+            <div class="memory-date">10 Nov 2026</div>
+            <div class="memory-cap">Mirror selfie queen 👑</div>
+          </figcaption>
+        </figure>
+
+        <figure class="memory-card" onclick="openLightbox('assets/nov13-snack-call.jpg', '13 Nov 2026 · Long-distance snack date — screen ke through chips khilati hui meri BubuTubu 😜❤️')">
+          <div class="memory-img-wrap">
+            <img src="assets/nov13-snack-call.jpg" alt="Cute video call moment with Anushka sharing snacks" loading="lazy" />
+          </div>
+          <figcaption class="memory-meta">
+            <div class="memory-date">13 Nov 2026 · Video Call</div>
+            <div class="memory-cap">Virtual chips sharing date 😜❤️</div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Love Letter -->
+    <section class="section glass reveal">
+      <div class="sec-kicker">Dil Ki Baat</div>
+      <h2 class="sec-title">Ek Chhota Sa Letter, BubuTubu</h2>
+      <div class="letter-box">
+        <p><strong>Hey meri BubuTubu,</strong></p>
+        <p>Pata hi nahi chala kab Noida se Bangalore ke beech ki ye ~1,740 km wali distance hamari favourite love story ban gayi. Sach bolun toh mujhe na airports pasand hain na delays — par agar doosri taraf <em>tu</em> khadi ho, toh main har baar ticket book kar lunga bina soche.</p>
+        <p>October mein jab tu yahan aayi thi, kasam se woh mera 2026 ka sabse favourite chapter tha. Aur <strong>aaj 31 December</strong> — jab tu phir se Bangalore aa rahi hai — lag raha hai jaise saal ne apna sabse best gift end mein bacha ke rakha tha.</p>
+        <p>Thodi si roast bhi banti hai: maana tu Jaipuria ki future top manager hai, par apne stress ko thoda manage kar liya kar aur time se khaana khaaya kar — warna Noida aake personally lecture dunga! 😜</p>
+        <p><strong>Thank you</strong> meri life mein itni brightness, itni hansi aur itna pyaar laane ke liye. 2027 mein bas ek hi wish hai: har khushi, har adventure, aur har naye saal ka pehla hug sirf <strong>tumhare saath</strong>.</p>
+        <p><strong>Happy New Year 2027, Anushka! I love you so, so much, BubuTubu. ❤️</strong></p>
+        <div class="letter-sign">— Hamesha Tera, Manjeet</div>
+      </div>
+    </section>
+
+    <!-- Interactive Reasons Cards -->
+    <section class="section glass reveal">
+      <div class="sec-kicker">Tap Karke Dekho</div>
+      <h2 class="sec-title">4 Reasons Tu Meri Favourite Hai</h2>
+      <div class="reasons-grid">
+        <div class="reason-card" onclick="this.classList.toggle('flipped'); spawnMiniBurst(event);">
+          <div class="reason-emoji">✨</div>
+          <div class="reason-front">Tap #1</div>
+          <div class="reason-back">Teri smile literal fairy lights se zyada bright hai — ek second mein poora mood fix!</div>
+        </div>
+        <div class="reason-card" onclick="this.classList.toggle('flipped'); spawnMiniBurst(event);">
+          <div class="reason-emoji">✈️</div>
+          <div class="reason-front">Tap #2</div>
+          <div class="reason-back">Tu bina soche Noida se BLR milne aa jaati hai — effort ho toh BubuTubu jaisa!</div>
+        </div>
+        <div class="reason-card" onclick="this.classList.toggle('flipped'); spawnMiniBurst(event);">
+          <div class="reason-emoji">🎓</div>
+          <div class="reason-front">Tap #3</div>
+          <div class="reason-back">Jaipuria ki future CEO hone ke baad bhi mere saamne poori cute cartoon hai 😜</div>
+        </div>
+        <div class="reason-card" onclick="this.classList.toggle('flipped'); spawnMiniBurst(event);">
+          <div class="reason-emoji">🫶</div>
+          <div class="reason-front">Tap #4</div>
+          <div class="reason-back">Chahe distance kitna bhi ho, tere saath baat karte hi sab kuch “ghar” lagta hai.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finale -->
+    <section class="finale glass reveal">
+      <div class="finale-heart">💖</div>
+      <h2 class="sec-title" style="margin-bottom:10px;">Welcome to 2027, Anushka!</h2>
+      <p style="color:var(--muted); font-size:14.5px; max-width:380px; margin:0 auto 20px;">
+        Ek tight wala hug aur dher saara pyaar ready hai — bas jaldi pahunch ja Bangalore!
+      </p>
+      <div class="action-row">
+        <button class="btn btn-primary" id="hugBtn">🤗 Send Virtual Hug</button>
+        <button class="btn" id="replayBtn">🔁 Fireworks Again</button>
+      </div>
+    </section>
+
+    <footer>Made with ❤️ for BubuTubu · Happy New Year 2027</footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div id="lightbox" onclick="closeLightbox(event)">
+    <button id="lightboxClose" aria-label="Close" onclick="document.getElementById('lightbox').classList.remove('open')">✕</button>
+    <img id="lightboxImg" src="" alt="Memory" />
+    <div id="lightboxCap"></div>
+  </div>
+
+  <script>
+    // Fairy lights background dots
+    const fairyLayer = document.getElementById('fairyLayer');
+    const colors = ['#ffd77a', '#b66dff', '#5ea8ff', '#48e59b', '#ff6ea8'];
+    for (let i = 0; i < 42; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'fairy-dot';
+      const size = (Math.random() * 4 + 2).toFixed(1);
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.top = `${Math.random() * 100}%`;
+      const c = colors[i % colors.length];
+      dot.style.background = c;
+      dot.style.boxShadow = `0 0 10px ${c}`;
+      dot.style.setProperty('--dur', `${(Math.random() * 3.5 + 2.2).toFixed(2)}s`);
+      dot.style.setProperty('--delay', `${(Math.random() * 4).toFixed(2)}s`);
+      fairyLayer.appendChild(dot);
+    }
+
+    // Fireworks + Hearts Canvas
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const particles = [];
+    const rockets = [];
+
+    function launchFirework(tx, ty) {
+      const x = tx ?? (W * 0.15 + Math.random() * W * 0.7);
+      const y = ty ?? (H * 0.14 + Math.random() * H * 0.34);
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const count = 48 + Math.floor(Math.random() * 24);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+        const speed = 1.6 + Math.random() * 4.2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.012,
+          size: 1.8 + Math.random() * 2.2,
+          color: Math.random() > 0.2 ? color : '#fff7dc',
+          type: 'spark'
+        });
+      }
+    }
+
+    function launchHeartRain(amount = 22) {
+      for (let i = 0; i < amount; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: H + 15 + Math.random() * 60,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -(2.2 + Math.random() * 2.6),
+          life: 1,
+          decay: 0.0045 + Math.random() * 0.003,
+          size: 14 + Math.random() * 14,
+          color: Math.random() > 0.35 ? '#ff6ea8' : '#ffd77a',
+          glyph: Math.random() > 0.25 ? '❤️' : '✨',
+          type: 'heart'
+        });
+      }
+    }
+
+    function spawnMiniBurst(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      for (let i = 0; i < 16; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.2 + Math.random() * 2.8;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.025,
+          size: 2.2,
+          color: colors[i % colors.length],
+          type: 'spark'
+        });
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, W, H);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+        if (p.type === 'spark') {
+          p.vy += 0.045;
+          p.vx *= 0.985;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.shadowBlur = 0;
+          ctx.font = `${p.size}px serif`;
+          ctx.fillText(p.glyph, p.x, p.y);
+        }
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    function bigCelebration() {
+      [0, 320, 680, 1050].forEach(delay => setTimeout(() => launchFirework(), delay));
+      launchHeartRain(18);
+    }
+
+    // Intro Open
+    const intro = document.getElementById('intro');
+    function openSurprise() {
+      intro.classList.add('hidden');
+      bigCelebration();
+      setInterval(() => {
+        if (Math.random() < 0.55) launchFirework();
+      }, 4200);
+    }
+    document.getElementById('openBtn').addEventListener('click', openSurprise);
+    document.getElementById('openPill').addEventListener('click', openSurprise);
+
+    // Buttons & Toast
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    document.getElementById('boomBtn').addEventListener('click', () => {
+      bigCelebration();
+      showToast('🎆 Happy New Year 2027, BubuTubu!');
+    });
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      bigCelebration();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('heartRainBtn').addEventListener('click', () => {
+      launchHeartRain(28);
+      showToast('💖 Dher saara pyaar sirf tere liye!');
+    });
+    document.getElementById('hugBtn').addEventListener('click', () => {
+      launchHeartRain(36);
+      bigCelebration();
+      showToast('🤗 Tightest hug delivered to Anushka!');
+    });
+
+    // Countdown to Jan 1, 2027 00:00:00 IST
+    const target = new Date('2027-01-01T00:00:00+05:30').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').style.display = 'none';
+        document.getElementById('cdLabel').style.display = 'none';
+        document.getElementById('celebrateBanner').style.display = 'block';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Lightbox
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCap').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.id === 'lightboxClose') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
